@@ -1,0 +1,1 @@
+[https://wow.gamepedia.com/{{{1}}} {{{2|{{{1}}}}}}]
