@@ -26,9 +26,9 @@
 ; complete
 : string - 任务的过程文本。内容中的玩家相关信息会被替换。此字段在暴雪API中有时名为Reward。
 ; startNpc
-: string - 任务的起始Npc。如果和玩家角色名相同，会被替换为<code>"<自动接取>"</code>。
+: string - 任务的起始NPC。如果和玩家角色名相同，会被替换为<code>"<自动接取>"</code>。
 ; finishNpc
-: finishNpc - 任务的完成Npc。如果和玩家角色名相同，会被替换为<code>"<自动完成>"</code>。
+: finishNpc - 任务的完成NPC。如果和玩家角色名相同，会被替换为<code>"<自动完成>"</code>。
 ; header
 : string - 任务在任务日志中的分组。对于阵营战役任务等无分组任务，则会记录<code>"阵营战役：洛丹伦之战"</code>这样的形式。
 ; level
@@ -38,8 +38,8 @@
 ; frequency
 : number - 任务是否是可重复任务。
 :: 1 - 普通任务
-:: 2 (LE_QUEST_FREQUENCY_DAILY的值) - 日常任务
-:: 3 (LE_QUEST_FREQUENCY_WEEKLY的值) - 周常任务
+:: 2 <code>(LE_QUEST_FREQUENCY_DAILY的值)</code> - 日常任务
+:: 3 <code>(LE_QUEST_FREQUENCY_WEEKLY的值)</code> - 周常任务
 ; startEvent
 : boolean - 来自[https://wow.gamepedia.com/API_GetQuestLogTitle GetQuestLogTitle]，用途未知。
 ; displayQuestID
