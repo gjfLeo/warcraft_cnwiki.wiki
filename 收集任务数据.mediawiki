@@ -1,0 +1,26 @@
+==使用方法==
+[[安装插件]]后，在游戏中正常做任务即可。
+
+以下几种情况会收集任务数据：
+* 登录游戏时，记录任务日志中所有任务的任务日志信息（详见后面的段落）
+* 与NPC对话打开接受任务界面时，记录任务标题、描述、目标、起始NPC、是否可以重复
+* 接受任务时，记录该任务的任务日志信息
+* 与NPC对话打开任务过程界面时，记录结束NPC、任务过程文本
+* 与NPC对话打开完成任务界面时，记录结束NPC、任务完成文本
+
+在收集数据时，同时还会记录一些额外信息，存储在collectorInfo中。
+
+==数据存储==
+插件数据存储在<code>World of Warcraft\WTF\Account\<账号>\SavedVariables\warcraft_cnwiki.lua</code>文件中，其中任务数据存储在表<code>WikiData.zhCN.Quest</code>中。
+
+{|
+!名称
+!类型
+!来源
+!作用
+|-
+|title
+|string
+|[[GetTitleText]] / [[GetQuestLogTitle]]
+|任务标题
+|}
