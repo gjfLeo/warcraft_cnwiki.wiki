@@ -59,7 +59,7 @@
 ; isScaling
 : boolean - 来自[https://wow.gamepedia.com/API_GetQuestLogTitle GetQuestLogTitle]，用途未知。
 ; collectorInfo
-: table - 记录数据时的额外信息。
+: table - 记录数据时的额外信息。含以下字段：
 :; addonVersion
 :: string - 插件版本。
 :; gameVersion
