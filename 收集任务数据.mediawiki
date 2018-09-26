@@ -13,8 +13,36 @@
 在收集数据时，同时还会记录一些额外信息，存储在collectorInfo中。
 
 ==数据存储==
-插件数据存储在<code>World of Warcraft\WTF\Account\<账号>\SavedVariables\warcraft_cnwiki.lua</code>文件中，其中任务数据存储在表<code>WikiData.zhCN.Quest</code>中。
+插件数据存储在<code>World of Warcraft\WTF\Account\<账号>\SavedVariables\warcraft_cnwiki.lua</code>文件中，其中中文任务数据存储在表<code>WikiData.zhCN.Quest</code>中。每个任务的信息存储在对应ID的表中。如：
+  [11122] = {
+    ["objective"] = "从卡拉诺斯的弗莱恩·火酒那儿接过一只酒桶，然后将它交给波尔·冻石。如果你弄丢了你的赛羊，可以去找尼尔·拉姆斯登再要一头。",
+    ["complete"] = "非常感谢！每年美酒节期间，黑铁矮人都会趁机发动攻击，我总要找人替我运送酒桶。如果你想要更多的奖币，每天都来我这里帮忙吧。\n\n言归正传，谢谢你替我取回酒桶，我要好好奖励你。这些是你应得的奖币，去美酒节上狂欢吧！",
+    ["displayQuestID"] = false,
+    ["level"] = 120,
+    ["isOnMap"] = false,
+    ["isTask"] = false,
+    ["isHidden"] = false,
+    ["finishNpc"] = "尼尔·拉姆斯登",
+    ["collectorInfo"] = {
+      ["convertFrom"] = "Leo",
+      ["gameVersion"] = "8.0.1.27602",
+      ["addonVersion"] = "1.0.0",
+      ["timestamp"] = 1537435995,
+    },
+    ["startEvent"] = false,
+    ["suggestedGroup"] = 0,
+    ["isBounty"] = false,
+    ["isScaling"] = true,
+    ["header"] = "美酒节",
+    ["title"] = "来来回回",
+    ["description"] = "这么说，你想帮忙置办美酒节？我恰好有项任务交给你。骑上一头赛羊前往卡拉诺斯，替我取回一些酒桶。\n\n弗莱恩·火酒在一座小山坡上等着你呢，他附近就有一堆酒桶。当你跑近他时，他会把酒桶抛给你，然后你带着酒桶回到这儿来，再把酒桶抛给波尔·冻石就行啦。不过你每次只能携带一只酒桶。\n\n准备好出发了吗？",
+    ["isStory"] = false,
+    ["hasLocalPOI"] = false,
+    ["startNpc"] = "尼尔·拉姆斯登",
+    ["frequency"] = 1,
+  },
 
+各字段的格式和含义如下：
 ; title
 : string - 任务的标题。
 ; objective
@@ -38,8 +66,8 @@
 ; frequency
 : number - 任务是否是可重复任务。
 :: 1 - 普通任务
-:: 2 <code>(LE_QUEST_FREQUENCY_DAILY的值)</code> - 日常任务
-:: 3 <code>(LE_QUEST_FREQUENCY_WEEKLY的值)</code> - 周常任务
+:: 2 (<code>LE_QUEST_FREQUENCY_DAILY</code>的值) - 日常任务
+:: 3 (<code>LE_QUEST_FREQUENCY_WEEKLY</code>的值) - 周常任务
 ; startEvent
 : boolean - 来自[https://wow.gamepedia.com/API_GetQuestLogTitle GetQuestLogTitle]，用途未知。
 ; displayQuestID
