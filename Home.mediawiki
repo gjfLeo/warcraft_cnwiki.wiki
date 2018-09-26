@@ -1,0 +1,3 @@
+这是一个用来完善[https://warcraft.huijiwiki.com/wiki/首页 魔兽世界中文维基]的插件。
+
+目前唯一的功能是[[收集任务数据]]。
