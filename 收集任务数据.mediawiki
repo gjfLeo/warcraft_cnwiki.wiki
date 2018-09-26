@@ -21,33 +21,158 @@
 !作用
 !记录时机
 !来源API
+!备注
 |-
 |title
 |string
-|任务标题
+|标题
 |打开交/接任务界面<br />登录游戏/接受任务
 |[https://wow.gamepedia.com/API_GetTitleText GetTitleText]<br />
 [https://wow.gamepedia.com/API_https://wow.gamepedia.com/API_GetQuestLogTitle GetQuestLogTitle]
+|
 |-
 |objective
 |string
-|任务目标
+|目标
 |打开接受任务界面<br />登录游戏/接受任务
 |[https://wow.gamepedia.com/API_GetObjectiveText  GetObjectiveText]<br />
 [https://wow.gamepedia.com/API_GetQuestLogQuestText GetQuestLogQuestText]
+|
 |-
 |description
 |string
-|任务描述文本
-|打开接受任务界面<br />登录游戏/接受任务
+|描述
+|打开接受任务界面<ref>即右下角按钮为“接受”的界面</ref><br />登录游戏/接受任务
 |[https://wow.gamepedia.com/API_GetQuestText  GetQuestText]<br />
 [https://wow.gamepedia.com/API_GetQuestLogQuestText GetQuestLogQuestText]
+|内容中的玩家相关信息会被替换。
 |-
 |progress
 |string
-|任务过程文本
+|过程
 |打开任务过程界面<ref>即右下角按钮为“继续”的界面</ref>
 |[https://wow.gamepedia.com/API_GetProgressText  GetProgressText]
+|内容中的玩家相关信息会被替换。
+|-
+|complete
+|string
+|完成
+|打开完成任务界面<ref>即右下角按钮为“完成”的界面</ref>
+|[https://wow.gamepedia.com/API_GetRewardText  GetRewardText]
+|内容中的玩家相关信息会被替换。<br />此字段在暴雪API中有时名为"Reward"，为了和奖励区分此处叫complete。
+|-
+|startNpc
+|string
+|起始Npc
+|打开接受任务界面
+|QuestFrameNpcNameText:[https://wow.gamepedia.com/API_FontString_GetText GetText]
+|如果和玩家角色名相同，会被替换为<code>"<自动接取>"</code>。
+|-
+|finishNpc
+|string
+|结束Npc
+|打开任务过程或完成任务界面
+|QuestFrameNpcNameText:[https://wow.gamepedia.com/API_FontString_GetText GetText]
+|如果和玩家角色名相同，会被替换为<code>"<自动完成>"</code>。
+|-
+|header
+|string
+|分组
+|登录游戏/接受任务
+|比较复杂
+|任务在任务日志里的分组。<br />如果任务是阵营战役任务（无分组），则会记录<code>"阵营战役：洛丹伦之战"</code>这样的形式
+|-
+|level
+|number
+|等级
+|登录游戏/接受任务
+|[https://wow.gamepedia.com/API_GetQuestLogTitle GetQuestLogTitle]
+|
+|-
+|suggestedGroup
+|number
+|推荐人数
+|登录游戏/接受任务
+|[https://wow.gamepedia.com/API_GetQuestLogTitle GetQuestLogTitle]
+|如果任务推荐组队完成，则为推荐的人数，否则为0。
+|-
+|frequency
+|number
+|是否可重复
+|登录游戏/接受任务<br />打开接受任务界面
+|[https://wow.gamepedia.com/API_GetQuestLogTitle GetQuestLogTitle]<br />
+[https://wow.gamepedia.com/API_QuestIsDaily QuestIsDaily] / [https://wow.gamepedia.com/API_QuestIsWeekly QuestIsWeekly]
+|1 - 普通任务<br />2 (LE_QUEST_FREQUENCY_DAILY的值) - 日常任务<br />3 (LE_QUEST_FREQUENCY_WEEKLY的值) - 周常任务
+|-
+|startEvent
+|boolean
+|用途未知
+|登录游戏/接受任务
+|[https://wow.gamepedia.com/API_GetQuestLogTitle GetQuestLogTitle]
+|
+|-
+|displayQuestID
+|boolean
+|用途未知
+|登录游戏/接受任务
+|[https://wow.gamepedia.com/API_GetQuestLogTitle GetQuestLogTitle]
+|
+|-
+|isOnMap
+|boolean
+|用途未知
+|登录游戏/接受任务
+|[https://wow.gamepedia.com/API_GetQuestLogTitle GetQuestLogTitle]
+|
+|-
+|hasLocalPOI
+|boolean
+|用途未知
+|登录游戏/接受任务
+|[https://wow.gamepedia.com/API_GetQuestLogTitle GetQuestLogTitle]
+|
+|-
+|isTask
+|boolean
+|用途未知
+|登录游戏/接受任务
+|[https://wow.gamepedia.com/API_GetQuestLogTitle GetQuestLogTitle]
+|
+|-
+|isBounty
+|boolean
+|用途未知
+|登录游戏/接受任务
+|[https://wow.gamepedia.com/API_GetQuestLogTitle GetQuestLogTitle]
+|猜测为“任务是否为奖励目标/世界任务”
+|-
+|isStory
+|boolean
+|用途未知
+|登录游戏/接受任务
+|[https://wow.gamepedia.com/API_GetQuestLogTitle GetQuestLogTitle]
+|
+|-
+|isHidden
+|boolean
+|用途未知
+|登录游戏/接受任务
+|[https://wow.gamepedia.com/API_GetQuestLogTitle GetQuestLogTitle]
+|
+|-
+|isScaling
+|boolean
+|用途未知
+|登录游戏/接受任务
+|[https://wow.gamepedia.com/API_GetQuestLogTitle GetQuestLogTitle]
+|
+|-
+|collectorInfo
+|table
+|记录信息
+|记录任何任务数据时
+|[https://wow.gamepedia.com/API_GetBuildInfo GetBuildInfo]、[https://wow.gamepedia.com/API_time time]等
+|addonVersion - 插件版本<br />gameVersion - 游戏版本，如"8.0.1.27843"<br />timestamp - 载入界面的时间<br />convertFrom - 数据是否来自旧插件继承
 |}
 
 <references />
