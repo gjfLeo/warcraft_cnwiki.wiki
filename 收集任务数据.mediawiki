@@ -49,3 +49,5 @@
 |打开任务过程界面<ref>即右下角按钮为“继续”的界面</ref>
 |[https://wow.gamepedia.com/API_GetProgressText  GetProgressText]
 |}
+
+<references />
